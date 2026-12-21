@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="fonts/names.woff2" as="font" type="font/woff2" crossorigin>
+<meta name="description" content="Toca el sello y abre tu invitación.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jonathan &amp; Angie · 27 de febrero de 2027">
+<meta property="og:description" content="Toca el sello y abre tu invitación.">
+<meta property="og:image" content="https://jonathanyangie.github.io/og.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:url" content="https://jonathanyangie.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/webp" href="img/seal.webp">
+<title>Jonathan &amp; Angie · 27 de febrero de 2027</title>
+<link rel="preload" as="font" type="font/woff2" href="fonts/script.woff2" crossorigin>
+<link rel="stylesheet" href="common.css">
+<style>
+/* VOICE: an elven proclamation, unhurried; IDEA: a rolled parchment tied with twine and sealed in brass; it unrolls and the names are written in ink as you watch
+   PICTURE: aged, deckle-edged parchment between two rolled ends; ink that settles as you read; COLOUR/TYPE: shared system, warmer paper, brass flourishes
+   LAYOUT: one long sheet in a single column; signed and sealed at the foot */
+body.locked main{opacity:1}
+main{padding:calc(40svh - 60px) 14px 40px;display:flex;justify-content:center}
+.scroll{position:relative;width:min(82vw,500px)}
+
+/* rolled ends: paper wound on itself */
+.rod{position:relative;z-index:3;height:56px;margin:0 -2px;border-radius:28px/50%;
+  background:
+    radial-gradient(38% 70% at 26% 34%,rgba(255,251,238,.5),rgba(255,251,238,0) 70%),
+    radial-gradient(26% 90% at 71% 62%,rgba(140,110,62,.13),rgba(140,110,62,0) 70%),
+    radial-gradient(18% 60% at 48% 70%,rgba(160,128,74,.08),rgba(160,128,74,0) 70%),
+    linear-gradient(180deg,rgba(0,0,0,0) 0 31px,rgba(95,72,36,.22) 32px,rgba(255,250,236,.45) 33.5px,rgba(0,0,0,0) 36px 56px),
+    linear-gradient(180deg,#a88d63 0%,#dfcca3 12%,#f4e9cd 25%,#ebdcb6 42%,#dac59a 62%,#bfa474 82%,#94794d 100%);
+  background-size:auto,auto,auto,100% 56px,auto;
+  box-shadow:0 1px 1px rgba(40,30,15,.3),0 10px 14px -6px rgba(40,30,15,.45),0 26px 30px -18px rgba(40,30,15,.4)}
+.rod::after{content:"";position:absolute;inset:0;border-radius:inherit;background:url(img/fibers.png) 0 0/320px auto,var(--grain);opacity:.8;mix-blend-mode:multiply}
+.rod .end{position:absolute;top:-2px;width:40px;height:60px;background:url(img/finial.svg) center/100% 100% no-repeat;
+  filter:drop-shadow(0 2px 1.5px rgba(40,28,10,.4)) drop-shadow(0 8px 8px rgba(40,28,10,.25))}
+.rod .end.r{right:-32px}.rod .end.l{left:-32px;transform:scaleX(-1)}
+.rod.top{margin-bottom:-14px}.rod.bottom{margin-top:-14px}
+.rod.bottom.rolling{animation:roll .55s linear infinite}
+@keyframes roll{to{background-position:0 0,0 0,0 0,0 56px,0 0}}
+
+.sheet{position:relative;z-index:2;height:0;overflow:hidden;
+  -webkit-mask:url(img/edge-l.svg) left top/12px 60px repeat-y,url(img/edge-r.svg) right top/12px 60px repeat-y,linear-gradient(#000,#000) center/calc(100% - 22px) 100% no-repeat;
+          mask:url(img/edge-l.svg) left top/12px 60px repeat-y,url(img/edge-r.svg) right top/12px 60px repeat-y,linear-gradient(#000,#000) center/calc(100% - 22px) 100% no-repeat;
+}
+/* the paper lives on the content, so it never stretches while the scroll unrolls */
+.sheet .in{padding:64px clamp(20px,5.5vw,54px) 48px;text-align:center;
+  background:
+    radial-gradient(70% 300px at 50% 150px,rgba(252,247,233,.6),rgba(252,247,233,0) 75%),
+    linear-gradient(90deg,rgba(120,82,34,.26),rgba(120,82,34,.08) 3%,rgba(120,82,34,0) 10%,rgba(120,82,34,0) 90%,rgba(120,82,34,.08) 97%,rgba(120,82,34,.26)),
+    linear-gradient(180deg,rgba(120,82,34,.12),rgba(120,82,34,0) 50px,rgba(120,82,34,0) calc(100% - 50px),rgba(120,82,34,.14)),
+    url(img/fibers.png) 0 0/320px auto repeat,
+    url(img/stains.jpg) center/100% 100% no-repeat,
+    #f1e6cc}
+.sheet p{margin:0}
+.sheet .scene{width:100%;margin:0 0 16px}
+.sheet h2{font:italic 500 24px/1.25 var(--serif);margin:0 0 14px}
+.sheet .body{color:#3a4537;line-height:1.7}
+.sheet .btns{margin-top:24px}
+.sheet .note-it{margin-top:22px!important}
+.sheet .sw{margin-top:18px}
+.sheet form{margin-top:16px}
+
+/* names written in ink: the finished letters appear left to right, like a pen moving */
+.ink{display:block;width:100%;height:auto;margin:6px 0 10px;overflow:visible}
+.ink text{font-family:var(--script);text-anchor:middle;fill:#27352a}
+.ink .amp{fill:#9c7c43}
+/* the way to the finca, painted as a route */
+.map{display:block;width:min(100%,380px);margin:0 auto 4px;height:auto;overflow:visible}
+.map .lb{font:italic 400 15px var(--serif);fill:#3a4537}
+.map .lb.sm{font-size:12.5px;fill:#5b6558}.map .lb.pt{font-size:11.5px}
+.map .lb.big{font:500 18px var(--serif);fill:#27352a}
+.map .lb.scr{font:400 30px var(--script);fill:#27352a}
+.map .lb.riv{fill:#6f8d98}
+.map .draw{stroke-dasharray:1;stroke-dashoffset:1}
+.map .st{opacity:0}
+.map.go .draw{transition:stroke-dashoffset 3s cubic-bezier(.45,.05,.3,1);stroke-dashoffset:0}
+.map.go .st{opacity:1;transition:opacity .8s ease}
+.map.go .s1{transition-delay:.1s}.map.go .s2{transition-delay:1s}.map.go .s4{transition-delay:2s}.map.go .s5{transition-delay:2.8s}
+.map .lb.cop{fill:#3a4537;font-size:15.5px}
+.addr{margin:2px 0 0}
+.addr p{margin:0!important}
+.addr .a1{font:500 22px/1.3 var(--serif);color:var(--ink)}
+.addr .a2{font:400 19px/1.4 var(--serif);color:var(--ink);margin-top:2px!important}
+.addr .a3{font:italic 400 16px/1.5 var(--serif);color:var(--soft);max-width:30ch;margin:12px auto 0!important}
+.sheet .hours{margin-top:16px!important}
+.story{max-width:31ch;margin:4px auto 0;font:400 17.5px/1.65 var(--serif);color:#2f3a2f}
+.story p{margin:0 0 14px!important}
+.story p:last-child{margin-bottom:0!important}
+.wait-h{font:400 44px/1.1 var(--script);color:var(--ink);margin:0 0 6px!important}
+.itin{list-style:none;padding:0;margin:20px auto 0;max-width:300px;position:relative;text-align:left}
+.itin::before{content:"";position:absolute;left:83px;top:22px;bottom:22px;border-left:1.4px dotted rgba(156,124,67,.7)}
+.itin li{display:grid;grid-template-columns:66px 40px 1fr;align-items:center;column-gap:12px;padding:7px 0;position:relative}
+.itin .hr{font:italic 400 15.5px var(--serif);color:var(--soft);text-align:right;white-space:nowrap}
+.itin .ico{width:40px;height:40px;border-radius:50%;background:#efe3c6;box-shadow:0 0 0 1px rgba(156,124,67,.6),0 0 0 4px rgba(239,227,198,.9);display:grid;place-items:center}
+.itin svg{width:26px;height:26px;fill:none;stroke:#2f3b2f;stroke-width:1.25;stroke-linecap:round;stroke-linejoin:round}
+.itin .what{font:400 17px/1.3 var(--serif);color:var(--ink)}
+.pase{display:flex;align-items:center;justify-content:center;gap:16px;margin:0 auto 28px;text-align:left}
+.pase p{margin:0!important}
+.pseal{position:relative;flex:none;width:92px;height:92px;transform:rotate(-6deg)}
+.pseal img{width:100%;display:block;filter:drop-shadow(0 1.5px 1px rgba(30,20,5,.45)) drop-shadow(2px 7px 8px rgba(40,28,8,.35))}
+.pseal span{position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 40% 35%,#dcbf7e,#b8954f 60%,#9a7a3c);box-shadow:inset 0 2px 3px rgba(60,40,10,.55),inset 0 -1px 2px rgba(255,236,190,.5);
+  font:500 30px/1 var(--serif);color:#5a421a;text-shadow:0 1px 0 rgba(255,236,190,.55),0 -1px 0 rgba(60,40,10,.35);transform:rotate(6deg)}
+.ptx .p1{font:italic 15.5px var(--serif);color:var(--soft)}
+.ptx .p2{font:500 23px/1.2 var(--serif);color:var(--ink)}
+.ptx .p3{font:400 25px/1.15 var(--script);color:var(--ink);margin-top:2px!important}
+select{width:100%;font:inherit;padding:10px 12px;border:0;border-bottom:1px solid rgba(39,53,42,.35);background:transparent;color:var(--ink);border-radius:0;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#5b6558 50%),linear-gradient(135deg,#5b6558 50%,transparent 50%);background-position:calc(100% - 14px) 55%,calc(100% - 9px) 55%;background-size:5px 5px;background-repeat:no-repeat}
+.itin::before{transform:scaleY(0);transform-origin:top}
+.itin li{opacity:0;transform:translateY(8px)}
+.itin li .ico{transform:scale(.8)}
+.itin.go::before{transform:scaleY(1);transition:transform 1.6s cubic-bezier(.4,0,.3,1)}
+.itin.go li{opacity:1;transform:none;transition:opacity .6s ease calc(var(--i)*.26s),transform .6s ease calc(var(--i)*.26s)}
+.itin.go li .ico{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*.26s + .05s)}
+@media (prefers-reduced-motion:reduce){.itin li,.itin li .ico,.itin::before{opacity:1;transform:none}}
+/* a few birds drifting over the mountains */
+.scenew{position:relative}
+.birds{position:absolute;inset:24% 7% 34% 7%;overflow:hidden;pointer-events:none;-webkit-mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.bird{position:absolute;left:0;top:0}
+.bird .bob{display:block;animation:bob 3.2s ease-in-out infinite alternate}
+.bird svg{display:block;width:100%;fill:#3f4c42;transform-origin:50% 55%;animation:flap var(--f) ease-in-out infinite}
+@keyframes bob{from{transform:translateY(-3px)}to{transform:translateY(4px)}}
+@keyframes flap{0%,100%{transform:scaleY(1)}45%{transform:scaleY(-.55)}60%{transform:scaleY(-.4)}}
+@media (prefers-reduced-motion:reduce){.birds{display:none}}
+.snd{position:fixed;top:14px;right:14px;z-index:30;width:40px;height:40px;border-radius:50%;border:1px solid rgba(156,124,67,.45);background:rgba(251,249,244,.75);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);display:grid;place-items:center;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .6s}
+.snd.show{opacity:1;pointer-events:auto}
+.snd svg{width:20px;height:20px;fill:none;stroke:#27352a;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.snd svg path:first-child{fill:#27352a}
+.snd .x{display:none}.snd[aria-pressed="true"] .x{display:inline}.snd[aria-pressed="true"] .w{display:none}
+.snd:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.rsvp-note{max-width:28ch;margin:14px auto 18px!important}
+.wa-btn{max-width:280px;margin:18px auto 0!important;display:flex!important;gap:10px}
+.mapnote{font:italic 13px var(--serif);color:var(--soft);margin:0 0 18px!important}
+@media (prefers-reduced-motion:reduce){.map .draw{stroke-dashoffset:0}.map .st{opacity:1}}
+
+/* brass flourish divider */
+.flo{display:block;width:min(70%,260px);height:auto;margin:52px auto 44px;overflow:visible}
+.flo path{fill:none;stroke:#9c7c43;stroke-width:1.2;stroke-linecap:round}
+.flo .lf{fill:#9c7c43;stroke:none;opacity:.85}
+.orn{display:block;width:60%;margin:46px auto 36px;height:auto}
+
+/* ink settles as you read */
+.sec{transition:opacity 1.1s ease,filter 1.1s ease,transform 1.1s ease}
+.sec.wait{opacity:0;filter:blur(3px);transform:translateY(10px)}
+.sign{margin-top:56px}
+.sign .k{font:italic 19px var(--serif);color:var(--soft)}
+.sign .n{font:400 40px/1.15 var(--script);color:var(--ink)}
+.stampd{width:96px;margin:14px auto 0;display:block;filter:drop-shadow(0 1.5px 1px rgba(30,20,5,.45)) drop-shadow(2px 7px 8px rgba(40,28,8,.35));opacity:0}
+
+/* tied state */
+.tie{position:absolute;inset:0;z-index:5;pointer-events:none}
+.band{position:absolute;top:-3px;bottom:-3px;left:calc(50% - 5px);width:4px;border-radius:2px;
+  background:linear-gradient(90deg,rgba(60,40,15,.35),rgba(60,40,15,0) 40%,rgba(255,245,220,.25) 60%,rgba(60,40,15,.3)),repeating-linear-gradient(58deg,#dcc596 0 1.6px,#9f8152 1.6px 2.7px,#ead7ab 2.7px 3.8px);
+  -webkit-mask:linear-gradient(180deg,rgba(0,0,0,.35),#000 9px,#000 calc(100% - 9px),rgba(0,0,0,.35));mask:linear-gradient(180deg,rgba(0,0,0,.35),#000 9px,#000 calc(100% - 9px),rgba(0,0,0,.35));
+  filter:drop-shadow(0 1px 1px rgba(30,22,10,.45))}
+.band.b2{left:calc(50% + 2px);transform:rotate(2.5deg)}
+.wax{position:absolute;left:50%;top:50%;width:88px;height:88px;transform:translate(-50%,-50%) rotate(8deg)}
+.wax .pc{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 1.5px 1px rgba(30,20,5,.45)) drop-shadow(2px 7px 8px rgba(40,28,8,.35))}
+.wax .pl{clip-path:polygon(0 0,53% 0,49% 15%,56% 29%,47% 43%,54% 56%,45% 70%,52% 84%,47% 100%,0 100%)}
+.wax .pr{clip-path:polygon(53% 0,100% 0,100% 100%,47% 100%,52% 84%,45% 70%,54% 56%,47% 43%,56% 29%,49% 15%)}
+.wax .ck{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.wax .ck path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.crumb{position:absolute;left:50%;top:50%;clip-path:polygon(10% 30%,45% 0,100% 25%,80% 85%,30% 100%,0 70%);background:linear-gradient(135deg,#e6c98a,#a98443 55%,#6e5223);box-shadow:0 1px 1px rgba(30,20,5,.4);pointer-events:none;z-index:6}
+.label{position:absolute;left:calc(50% - 30px);top:86px;transform-origin:top left;transform:rotate(-10deg);text-align:center;
+  filter:drop-shadow(0 1px 1px rgba(45,38,25,.2)) drop-shadow(0 10px 12px rgba(45,38,25,.3))}
+.label .s{position:absolute;left:18px;top:-30px;width:2px;height:40px;background:#b19563;transform:rotate(-24deg);transform-origin:bottom}
+.label .k{padding:22px 18px 14px;min-width:210px;background:var(--light),var(--grain),#efe6d3;clip-path:polygon(14% 0,86% 0,100% 18%,100% 100%,0 100%,0 18%)}
+.label small{display:block;font:italic 14px var(--serif);color:#3a4636}
+.label .cnt{margin-top:4px;font-size:12.5px;color:#5b6558}
+.label b{display:block;white-space:nowrap;font:400 28px/1.05 var(--script);color:#25322a;font-weight:400}
+.tapme{position:absolute;left:0;right:0;top:calc(100% + 150px);text-align:center;z-index:6}
+.tapme span{display:inline-block;padding:9px 20px;border-radius:999px;background:rgba(251,249,244,.62);box-shadow:0 2px 10px rgba(40,34,22,.12);font:italic 18px var(--serif);color:#333b2f}
+.hit{position:absolute;left:0;right:0;top:-20px;height:110px;z-index:7;cursor:pointer;-webkit-tap-highlight-color:transparent;background:none;border:0}
+.hit:focus-visible{outline:2px solid var(--ink);outline-offset:6px;border-radius:30px}
+body.opened .hit{display:none}
+footer p{font-size:42px}
+@media (prefers-reduced-motion:reduce){.sec.wait{opacity:1;filter:none;transform:none}.stampd{opacity:1}}
+@font-face{font-family:'Names';src:url(fonts/names.woff2) format('woff2');font-display:swap}
+.ink text{font-family:'Names',var(--script)!important}
+.sign .n,footer p:first-child{font-family:'Names',var(--script)!important}
+.flo.down{transform:scaleY(-1)}
+</style>
+</head>
+<body class="locked">
+<main>
+  <div class="scroll" id="scroll">
+    <div class="rod top"><i class="end l"></i><i class="end r"></i></div>
+    <div class="sheet" id="sheet"><div class="in" id="content"></div></div>
+    <div class="rod bottom" id="bottomRod"><i class="end l"></i><i class="end r"></i></div>
+    <div class="tie" id="tie">
+      <i class="band"></i><i class="band b2"></i>
+      <div class="wax" id="wax"><img class="pc pl" id="wl" src="img/seal.webp" alt=""><img class="pc pr" id="wr" src="img/seal.webp" alt="">
+        <svg class="ck" viewBox="0 0 100 100"><path id="crack" pathLength="1" d="M53 0 L49 15 L56 29 L47 43 L54 56 L45 70 L52 84 L47 100 M56 29 L66 33 L72 30 M47 43 L37 46 L31 43 M45 70 L36 76" stroke="#4d3812" stroke-width="1.6" stroke-dasharray="1" stroke-dashoffset="1" opacity=".85"/></svg></div>
+      <div class="label" id="label"><span class="s"></span><div class="k"><small>Para</small><b id="gname"></b><small class="cnt" id="gcount"></small></div></div>
+    </div>
+    <button class="snd" id="snd" type="button" aria-label="Silenciar sonidos" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 6v12l-4.5-3.5H4z"/><path class="w" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="x" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button>
+    <button class="hit" id="hit" type="button" aria-label="Romper el sello y abrir el pergamino"></button>
+    <p class="tapme" id="tapme"><span>Toca el sello para abrir</span></p>
+  </div>
+</main>
+<footer><p>Jonathan &amp; Angie</p><button type="button" onclick="location.reload()">Ver la apertura otra vez</button></footer>
+<script src="js/gsap.min.js"></script>
+<script src="common.js"></script>
+<script>
+{
+const B=J.blocks;
+const flo=`<svg class="flo" viewBox="0 0 240 30" aria-hidden="true">
+  <path d="M8 15 C40 15 58 5 86 11 C100 14 108 15 114 15"/><path d="M232 15 C200 15 182 5 154 11 C140 14 132 15 126 15"/>
+  <path d="M120 8 L126 15 L120 22 L114 15Z" class="lf"/>
+  <path class="lf" d="M52 11 q7 -9 16 -6 q-7 9 -16 6z"/><path class="lf" d="M70 14 q8 4 13 12 q-9 -1 -13 -12z"/>
+  <path class="lf" d="M188 11 q-7 -9 -16 -6 q7 9 16 6z"/><path class="lf" d="M170 14 q-8 4 -13 12 q9 -1 13 -12z"/></svg>`;
+const flo2=`<svg class="flo" viewBox="0 0 240 30" aria-hidden="true">
+  <path d="M14 17 C44 17 70 13 96 16 C104 17 110 17 114 16"/><path d="M226 17 C196 17 170 13 144 16 C136 17 130 17 126 16"/>
+  <path d="M14 17 c-5 0 -7 -5 -3 -7 c3 -1 5 2 3 4"/><path d="M226 17 c5 0 7 -5 3 -7 c-3 -1 -5 2 -3 4"/>
+  <path class="lf" d="M120 14 q-3 -9 0 -13 q3 4 0 13z"/><path class="lf" d="M118 15 q-9 -4 -11 -10 q7 1 11 10z"/><path class="lf" d="M122 15 q9 -4 11 -10 q-7 1 -11 10z"/>
+  <circle class="lf" cx="120" cy="19" r="2.2"/><circle class="lf" cx="104" cy="16.5" r="1.3"/><circle class="lf" cx="136" cy="16.5" r="1.3"/>
+  <path class="lf" d="M44 16 q6 -8 14 -6 q-6 8 -14 6z"/><path class="lf" d="M196 16 q-6 -8 -14 -6 q6 8 14 6z"/></svg>`;
+const pine=()=>flo2;
+const names=`<svg class="ink" id="ink" viewBox="0 6 400 270" role="img" aria-label="Jonathan y Angie">
+  <defs><linearGradient id="pen"><stop offset="0" stop-color="#fff"/><stop offset=".86" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <mask id="mk1" maskUnits="userSpaceOnUse"><rect id="w1" x="-20" y="-20" width="0" height="175" fill="url(#pen)"/></mask>
+    <mask id="mk2" maskUnits="userSpaceOnUse"><rect id="w2" x="150" y="100" width="0" height="64" fill="url(#pen)"/></mask>
+    <mask id="mk3" maskUnits="userSpaceOnUse"><rect id="w3" x="30" y="140" width="0" height="170" fill="url(#pen)"/></mask></defs>
+  <text x="200" y="96" font-size="96" mask="url(#mk1)">Jonathan</text>
+  <text class="amp" x="200" y="150" font-size="50" mask="url(#mk2)">&amp;</text>
+  <text x="200" y="232" font-size="92" mask="url(#mk3)">Angie</text></svg>`;
+const ADDR=`<div class="addr lp"><p class="a1">Finca en la vereda El Llano</p><p class="a2">Copacabana, Antioquia</p><p class="a3">Por la autopista Medellín–Bogotá, retornando antes del peaje de Copacabana</p></div>`;
+const MAP=`<svg class="map" id="map" viewBox="40 34 372 520" role="img" aria-label="Mapa en acuarela: de Medellín hacia el norte, por Bello y la autopista Medellín–Bogotá, subiendo hasta la finca en la vereda El Llano, cerca al peaje"><defs>
+ <filter id="br1" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="26"/><feGaussianBlur stdDeviation="2.4"/></filter>
+ <filter id="bl1" x="-60%" y="-60%" width="220%" height="220%"><feTurbulence type="fractalNoise" baseFrequency=".07" numOctaves="2" seed="9" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="12"/><feGaussianBlur stdDeviation="3.5"/></filter>
+ <radialGradient id="fd1" cx="50%" cy="50%" r="50%"><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#000"/></radialGradient>
+ <mask id="fm1" maskUnits="userSpaceOnUse"><rect x="40" y="34" width="372" height="520" fill="url(#fd1)"/></mask>
+ <mask id="rv1" maskUnits="userSpaceOnUse"><path class="draw" pathLength="1" stroke-linecap="butt" d="M123 522 C110 480 128 400 140 330 C150 270 165 230 200 198 C230 172 262 150 278 152 C292 156 284 182 296 180 C310 178 304 150 320 136 C330 126 322 118 336 120 C350 122 352 106 355 98" stroke="#fff" stroke-width="22" fill="none"/></mask>
+ <clipPath id="cc1"><circle cx="0" cy="0" r="34"/></clipPath>
+</defs>
+<g mask="url(#fm1)"><g filter="url(#br1)">
+  <path d="M262 560 C246 470 296 390 276 310 C266 258 316 216 420 206 L420 560Z" fill="#9db394" opacity=".42"/>
+  <path d="M324 560 C312 490 352 420 340 340 C334 300 372 272 420 262 L420 560Z" fill="#7d9a74" opacity=".32"/>
+  <path d="M244 228 C266 186 300 206 320 172 C340 140 366 152 420 128 L420 262 C372 252 330 274 300 300 C282 270 262 254 244 228Z" fill="#8fa886" opacity=".4"/>
+  <path d="M232 34 C262 86 310 108 350 96 C380 88 400 70 420 64 L420 34Z" fill="#b5c4a8" opacity=".35"/>
+  <path d="M40 90 C74 170 58 270 82 360 C96 440 70 510 66 560 L40 560Z" fill="#a9b99c" opacity=".38"/>
+  <path d="M64 560 C84 500 98 430 118 350 C136 280 150 200 178 130 C198 92 250 76 300 60 C340 48 380 36 420 26" fill="none" stroke="#8fb0bd" stroke-width="9" stroke-linecap="round" opacity=".55"/>
+</g></g>
+<text class="lb sm riv" transform="translate(104 404) rotate(-76)">río Medellín</text>
+<g class="st s4"><text class="lb sm" x="222" y="216">autopista</text><text class="lb sm" x="222" y="230">Medellín–Bogotá</text></g>
+<g mask="url(#rv1)"><path class="route" d="M123 522 C110 480 128 400 140 330 C150 270 165 230 200 198 C230 172 262 150 278 152 C292 156 284 182 296 180 C310 178 304 150 320 136 C330 126 322 118 336 120 C350 122 352 106 355 98" fill="none" stroke="#9c7c43" stroke-width="3" stroke-linecap="round"/></g>
+<g class="st s2"><circle cx="190" cy="206" r="3.6" fill="#9c7c43"/><text class="lb" x="180" y="211" text-anchor="end">Bello</text></g>
+
+<g class="st s1"><ellipse cx="126" cy="520" rx="26" ry="16" fill="#d8bf8a" opacity=".45" filter="url(#bl1)"/><circle cx="123" cy="522" r="7" fill="none" stroke="#9c7c43" stroke-width="1"/><circle cx="123" cy="522" r="3.4" fill="#9c7c43"/><text class="lb big" x="138" y="528">Medellín</text></g><g class="st s5"><image href="img/trees-a.webp" x="312" y="30" width="90" height="80"/><circle cx="355" cy="98" r="3.4" fill="#9c7c43"/><text class="lb scr" x="304" y="76" text-anchor="end">La finca</text><text class="lb cop" x="300" y="96" text-anchor="end">Copacabana</text></g></svg>`;
+const N=J.seats();
+const SEATS=N<1?'':`<div class="pase lp"><div class="pseal"><img src="img/seal.webp" alt=""><span>${N}</span></div>
+  <div class="ptx"><p class="p1">Reservamos para ${N>1?'ustedes':'ti'}</p><p class="p2">${N===1?'1 lugar':N+' lugares'}</p><p class="p3">${J.esc(J.guest())}</p></div></div>`;
+const sec=(h,cls='')=>`<section class="sec wait ${cls}">${h}</section>`;
+J.$('content').innerHTML=[
+  `<div class="scenew"><img class="scene" src="img/mountains.webp" alt="Acuarela de montañas con niebla y bosque de pinos" width="1600" height="800"><div class="birds" id="birds" aria-hidden="true"></div></div>
+   ${names}<div class="story lp"><p>Como ya lo sabes, el paso más importante ya lo dimos. En noviembre de 2022 le prometimos a nuestro Padre Celestial asumir el compromiso de pareja: estar juntos hasta que la muerte nos separe, apoyarnos como equipo y hacer todo lo posible por el crecimiento espiritual del otro.</p>
+<p>Ahora solo queremos una excusa para reunir a los más cercanos y celebrar contigo una tarde con una ceremonia simbólica, buena comida y, si el Padre lo permite, un maravilloso atardecer.</p></div>`,
+  flo,
+  sec(`<p class="wait-h lp">¡Te esperamos!</p><p class="date lp" style="font-size:24px;margin:4px 0;white-space:nowrap">sábado 27 de febrero de 2027</p><p class="time lp">desde las 3:30 de la tarde</p><div style="margin-top:16px">${B.count()}</div>`),
+  pine(true),
+  sec(`<h2 class="lp">Así será la tarde</h2><ol class="itin"><li style="--i:0"><span class="hr">3:30 p. m.</span><span class="ico"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M8 30V16a10 10 0 0 1 20 0v14M12 30V17a6 6 0 0 1 12 0v13M5 30h26"/><path d="M9 12.5c-1.5-.5-2.5.3-2.6 1.6M27 12.5c1.5-.5 2.5.3 2.6 1.6M18 6c-.8-1.4-.1-2.6 1.2-2.8"/></svg></span><span class="what">Llegada y bienvenida</span></li><li style="--i:1"><span class="hr">4:00 p. m.</span><span class="ico"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="14" cy="21" r="7"/><circle cx="22" cy="21" r="7"/><path d="M18 6v3M16.5 7.5h3M10 9.5l1.4 1.4M26 9.5l-1.4 1.4"/></svg></span><span class="what">Ceremonia simbólica</span></li><li style="--i:2"><span class="hr">5:00 p. m.</span><span class="ico"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M7 9h11l-5.5 8zM12.5 17v9M9 26h7M19 9h11l-5.5 8zM24.5 17v9M21 26h7"/><path d="M15.5 5.5l2.5 2M20.5 5.5l-2.5 2"/></svg></span><span class="what">Cóctel, pasabocas y fotos</span></li><li style="--i:3"><span class="hr">6:30 p. m.</span><span class="ico"><svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18.5" cy="19" r="7"/><circle cx="18.5" cy="19" r="4.3"/><path d="M5.5 8v6a2 2 0 0 0 4 0V8M7.5 16v13M31 8c-2 2-2.6 5-2.6 8H31v13"/></svg></span><span class="what">Cena</span></li><li style="--i:4"><span class="hr">7:00 p. m.</span><span class="ico"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M9 30h18M10 30v-8h16v8M13 22v-6h10v6M10 26c2.5 1.6 4 1.6 5.3 0s2.8-1.6 5.3 0 4 1.6 5.4 0M18 16v-4"/><path d="M18 12c-1.4-1.2-.9-2.8 0-3.8.9 1 1.4 2.6 0 3.8z"/></svg></span><span class="what">Brindis, torta y celebración</span></li><li style="--i:5"><span class="hr">9:00 p. m.</span><span class="ico"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M22 7a10 10 0 1 0 7 15.5A8.5 8.5 0 0 1 22 7z"/><path d="M10 9l.8 1.6 1.7.3-1.2 1.2.3 1.7-1.6-.8-1.6.8.3-1.7-1.2-1.2 1.7-.3zM28 11.5v3M26.5 13h3"/></svg></span><span class="what">Despedida</span></li></ol>`),
+  flo2.replace('class="flo"','class="flo down"'),
+  sec(B.place().replace('<h2 class="lp">El lugar</h2>','<h2 class="lp">El lugar</h2>'+MAP).replace('<p class="lp body">Finca en la vereda El Llano, Copacabana, cerca al peaje por la autopista Medellín–Bogotá.</p>',ADDR),'has-map'),
+  flo,
+  sec(B.wear().replace('Ven como te sientas bonito. Te recomendamos telas ligeras y zapatos cómodos, porque la celebración es sobre el pasto.','Ven como te sientas bonito. Ten en cuenta que la ceremonia será sobre el pasto.')),
+  pine(false),
+  sec(SEATS+B.rsvp()),
+  flo,
+  sec(B.gift()),
+  sec(`<div class="sign"><p class="k">Con cariño,</p><p class="n">Jonathan &amp; Angie</p><img class="stampd" id="stampd" src="img/seal.webp" alt=""></div>`,'end')
+].join('');
+J.$('gname').textContent=J.guest();J.$('gcount').textContent=J.seats()<1?'':J.seats()===1?'Invitación para 1 persona':`Invitación para ${J.seats()} personas`;
+J.wire({prefillName:true});
+
+const sheet=J.$('sheet');let opened=false;
+const anim=window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.remove('wait');io.unobserve(e.target);
+  {const it=e.target.querySelector('.itin');if(it)setTimeout(()=>it.classList.add('go'),300)}if(e.target.classList.contains('has-map')){const m=J.$('map');if(m&&!m.dataset.p){m.dataset.p=1;const r=m.querySelector('.route'),L=r.getTotalLength();m.querySelectorAll('[data-at]').forEach(g=>{const f=+g.dataset.at,p=r.getPointAtLength(L*f),q=r.getPointAtLength(L*f+1),a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;g.querySelector('.pk').setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${a})`);const t=g.querySelector('.pt');t.setAttribute('x',p.x+9);t.setAttribute('y',p.y+16)})}};if(e.target.classList.contains('has-map'))setTimeout(()=>J.$('map').classList.add('go'),500);
+  if(e.target.classList.contains('end')&&anim)gsap.fromTo('#stampd',{scale:1.8,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:6,duration:.45,delay:.5,ease:'back.out(2.2)'});
+  else if(e.target.classList.contains('end'))J.$('stampd').style.opacity=1;}),{threshold:.25});
+const main=document.querySelector('main'),rodB=J.$('bottomRod'),RODH=56;
+let h=0,following=false;
+function lip(px){rodB.style.backgroundPosition=`0 0,0 0,0 0,0 ${px}px,0 0`}
+function room(){return Math.max(160,innerHeight-sheet.getBoundingClientRect().top-RODH-14)}
+// after the first unroll the paper keeps unrolling as you scroll: the bottom roll stays at the foot of the screen
+function follow(){
+  const full=J.$('content').scrollHeight;
+  const t=Math.min(full,Math.max(h,room()));
+  if(t!==h){SND.scroll(t-h);h=t;sheet.style.height=h+'px';main.style.paddingBottom=(40+full-h)+'px';lip(h%RODH)}
+  if(h>=full){sheet.style.height='auto';main.style.paddingBottom='';removeEventListener('scroll',follow);removeEventListener('resize',follow);following=false}
+}
+function finish(){
+  document.body.classList.remove('locked');rodB.classList.remove('rolling');
+  document.querySelectorAll('.sec').forEach(s=>io.observe(s));
+  if(!anim){sheet.style.height='auto';return}
+  h=parseFloat(sheet.style.height)||0;following=true;
+  addEventListener('scroll',follow,{passive:true});addEventListener('resize',follow);follow();
+  // some viewers (an app's in-page preview, some in-app browsers) scroll the page from outside,
+  // so this page never sees a scroll: in that case open the whole scroll in one smooth motion
+  setTimeout(()=>{if(following&&document.documentElement.scrollHeight<=innerHeight+4)unrollAll()},150);
+  let y0=0,moved=0;
+  addEventListener('touchstart',e=>{y0=scrollY;moved=e.touches[0].clientY},{passive:true});
+  addEventListener('touchend',e=>{const dy=moved-(e.changedTouches[0]||{clientY:moved}).clientY;if(following&&dy>25)setTimeout(()=>{if(following&&Math.abs(scrollY-y0)<2)unrollAll()},260)},{passive:true});
+  addEventListener('wheel',e=>{if(!following||e.deltaY<=0)return;const sy=scrollY;setTimeout(()=>{if(following&&Math.abs(scrollY-sy)<1)unrollAll()},220)},{passive:true});
+}
+function unrollAll(){
+  if(!following)return;following=false;removeEventListener('scroll',follow);removeEventListener('resize',follow);
+  const full=J.$('content').scrollHeight;rodB.classList.add('rolling');SND.play('unroll');
+  gsap.to(sheet,{height:full,duration:Math.min(3,1+full/2500),ease:'power2.inOut',
+    onUpdate(){const v=parseFloat(sheet.style.height)||0;main.style.paddingBottom=(40+full-v)+'px'},
+    onComplete(){sheet.style.height='auto';main.style.paddingBottom='';rodB.classList.remove('rolling')}});
+}
+
+/* ---------- quiet paper-and-wax sounds, made in the browser (no audio files) ---------- */
+const SND=(()=>{
+  let ctx,out,noise,on=true,pencil,slide,slideT;
+  function init(){
+    if(ctx)return true;const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+    ctx=new C();out=ctx.createGain();out.gain.value=.8;
+    const lim=ctx.createDynamicsCompressor();lim.threshold.value=-12;lim.ratio.value=6;out.connect(lim).connect(ctx.destination);
+    const len=ctx.sampleRate*3,b=ctx.createBuffer(1,len,ctx.sampleRate),d=b.getChannelData(0);
+    for(let i=0;i<len;i++)d[i]=Math.random()*2-1;noise=b;return true;
+  }
+  const now=()=>ctx.currentTime;
+  function chain(nodes){for(let i=0;i<nodes.length-1;i++)nodes[i].connect(nodes[i+1]);return nodes[nodes.length-1]}
+  function filt(type,f,q=.7){const x=ctx.createBiquadFilter();x.type=type;x.frequency.value=f;x.Q.value=q;return x}
+  function burst(t,{f=2000,q=1,type='bandpass',dur=.08,g=.5,a=.002}={}){
+    const src=ctx.createBufferSource();src.buffer=noise;src.playbackRate.value=.8+Math.random()*.4;
+    const v=ctx.createGain();v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g,t+a);v.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    chain([src,filt(type,f,q),v,out]);src.start(t,Math.random()*2);src.stop(t+dur+.05);
+  }
+  function thump(t,{f=110,dur=.18,g=.3,to=55}={}){
+    const o=ctx.createOscillator();o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(to,t+dur);
+    const v=ctx.createGain();v.gain.setValueAtTime(g,t);v.gain.exponentialRampToValueAtTime(.0008,t+dur);chain([o,v,out]);o.start(t);o.stop(t+dur+.02);
+  }
+
+  // wax breaking: a dense cluster of tiny fractures with a dull body, then the two halves letting go
+  function crackBuf(){
+    const sr=ctx.sampleRate,n=(sr*.32)|0,b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0);
+    function fracture(start,count,spread,decay,amp){let tt=start;
+      for(let k=0;k<count;k++){tt+=-Math.log(Math.random())*spread*(1+k*.05);const i=(tt*sr)|0;if(i>=n)break;
+        const a=amp*Math.exp(-(tt-start)/decay)*(.4+Math.random()*.6),len=(sr*(.0003+Math.random()*.0009))|0;
+        for(let j=0;j<len&&i+j<n;j++)d[i+j]+=a*(Math.random()*2-1)*(1-j/len)}}
+    function body(start,len,amp,smooth){let y=0;const i0=(start*sr)|0;
+      for(let i=0;i<sr*len&&i0+i<n;i++){y+=smooth*((Math.random()*2-1)-y);d[i0+i]+=amp*y*Math.exp(-i/(sr*len*.25))}}
+    fracture(0,60,.0011,.028,.9);body(0,.07,2.6,.06);           // the snap
+    fracture(.045,26,.0016,.02,.45);body(.045,.05,1.4,.08);     // halves separating
+    fracture(.11,8,.004,.03,.18);                               // a last crumble
+    return b;
+  }
+  // a soft music-box note: a few sine partials with a gentle decay
+  function bell(t,freq,g=.05,dur=2.4){
+    [[1,1],[2.01,.35],[3.02,.12],[4.1,.05]].forEach(([m,amp])=>{const o=ctx.createOscillator();o.type='sine';o.frequency.value=freq*m;
+      const v=ctx.createGain();v.gain.setValueAtTime(0,t);v.gain.linearRampToValueAtTime(g*amp,t+.006);v.gain.exponentialRampToValueAtTime(.0005,t+dur/m**.5);
+      chain([o,v,out]);o.start(t);o.stop(t+dur+.1)});
+  }
+  // paper: a soft breathy wash plus small crinkles
+  function paper(t,dur,g=.07){
+    const src=ctx.createBufferSource();src.buffer=noise;src.loop=true;
+    const bp=filt('bandpass',1600,.5),lp=filt('lowpass',4200),v=ctx.createGain();v.gain.setValueAtTime(0,t);
+    for(let x=0;x<=dur;x+=.05){const env=Math.sin(Math.PI*Math.min(1,x/dur))**.8;v.gain.linearRampToValueAtTime(g*env*(.55+Math.random()*.45),t+x);bp.frequency.linearRampToValueAtTime(1000+Math.random()*1400,t+x)}
+    v.gain.linearRampToValueAtTime(0,t+dur+.05);chain([src,filt('highpass',350),bp,lp,v,out]);src.start(t);src.stop(t+dur+.1);
+    for(let x=.08;x<dur-.1;x+=.08+Math.random()*.22){const env=Math.sin(Math.PI*x/dur);burst(t+x,{f:2200+Math.random()*2500,q:2.5,dur:.02+Math.random()*.03,g:g*.9*env*Math.random()})}
+  }
+  // a fine metal nib on paper: tiny grains (not hiss) with small lifts between strokes
+  function nibBuf(sec){const sr=ctx.sampleRate,n=(sr*sec)|0,b=ctx.createBuffer(1,n,sr),d=b.getChannelData(0);let t=0;
+    while(t<sec){t+=-Math.log(Math.random())/900;const i=(t*sr)|0;if(i>=n)break;const L=(sr*(.0001+Math.random()*.0002))|0,a=.3+Math.random()*.7;
+      for(let j=0;j<L&&i+j<n;j++)d[i+j]+=a*(Math.random()*2-1)*(1-j/L)}return b}
+  function makePencil(){
+    const src=ctx.createBufferSource();src.buffer=nibBuf(3);src.loop=true;
+    const grain=ctx.createGain();grain.gain.value=0;const v=ctx.createGain();v.gain.value=0;
+    chain([src,filt('highpass',3500),filt('bandpass',6500,1.6),filt('lowpass',9000),grain,v,out]);src.start();
+    let t=now();const end=t+8;while(t<end){const L=.05+Math.random()*.05;grain.gain.setTargetAtTime(.65+Math.random()*.35,t,.01);grain.gain.setTargetAtTime(.08,t+L,.015);t+=L+.015+Math.random()*.03}
+    return{v,src};
+  }
+  // a quiet slide while the paper keeps unrolling as you scroll
+  function makeSlide(){
+    const src=ctx.createBufferSource();src.buffer=noise;src.loop=true;src.playbackRate.value=.6;
+    const v=ctx.createGain();v.gain.value=0;chain([src,filt('highpass',250),filt('bandpass',1200,.45),filt('lowpass',3000),v,out]);src.start();return v;
+  }
+  return{
+    unlock(){if(!init())return;if(ctx.state==='suspended')ctx.resume()},
+    toggle(){on=!on;if(ctx)out.gain.setTargetAtTime(on?.8:0,now(),.05);return on},
+    play(name){
+      if(!ctx||!on)return;const t=now();
+      if(name==='press'){burst(t,{f:500,q:.6,type:'lowpass',dur:.05,g:.08})}
+      if(name==='crack'){
+        // a warm, crisp snap: dense crunch (like breaking a biscuit) + a soft low pop for weight
+        const src=ctx.createBufferSource();src.buffer=crackBuf();const v=ctx.createGain();v.gain.value=1.25;
+        chain([src,filt('highpass',120),filt('peaking',2200,.8),filt('lowpass',3200,.4),v,out]);src.start(t);
+        const pop=ctx.createBufferSource();pop.buffer=noise;const pv=ctx.createGain();pv.gain.setValueAtTime(0,t);pv.gain.linearRampToValueAtTime(.9,t+.003);pv.gain.exponentialRampToValueAtTime(.001,t+.07);
+        chain([pop,filt('lowpass',260,.9),pv,out]);pop.start(t,.3);pop.stop(t+.1)}
+      if(name==='chime'){[659.3,830.6,987.8,1318.5].forEach((f,i)=>bell(t+i*.11,f,.045-i*.006,2.6))}
+      if(name==='crumbs'){for(let i=0;i<6;i++){const d=.5+Math.random()*.55;burst(t+d,{f:3200+Math.random()*2500,q:3,dur:.02,g:.03+Math.random()*.05})}}
+      if(name==='unroll'){paper(t,1.85,.085)}
+      if(name==='settle'){thump(t,{f:115,dur:.22,g:.16,to:55});burst(t,{f:450,type:'lowpass',dur:.12,g:.1})}
+    },
+    // pencil follows the ink exactly: amount 0..1 while the nib is on the letters
+    write(active){if(!ctx||!on)return;if(!pencil)pencil=makePencil();pencil.v.gain.setTargetAtTime(active?.1:0,now(),active?.015:.04)},
+    stopWriting(){if(pencil){pencil.v.gain.setTargetAtTime(0,now(),.05);const p=pencil;pencil=null;setTimeout(()=>{try{p.src.stop()}catch(e){}},400)}},
+    scroll(speed){if(!ctx||!on)return;if(!slide)slide=makeSlide();slide.gain.setTargetAtTime(Math.min(.07,speed*.0016),now(),.06);clearTimeout(slideT);slideT=setTimeout(()=>slide&&slide.gain.setTargetAtTime(0,now(),.12),90)}
+  };
+})();
+window.SND=SND;
+// is the pen over the letters? compare the reveal edge with each word's real width
+const INK=[['w1',0],['w2',1],['w3',2]].map(([id,i])=>({r:J.$(id),t:document.querySelectorAll('#ink text')[i]}));
+function inkTick(){let a=false;INK.forEach(({r,t})=>{const bb=t.getBBox(),edge=+r.getAttribute('x')+(+r.getAttribute('width'))-14;if(edge>bb.x+4&&edge<bb.x+bb.width-2)a=true});SND.write(a)}
+function burst(){
+  try{navigator.vibrate&&navigator.vibrate([18,30,12])}catch(e){}
+  const tie=J.$('tie'),w=J.$('wax');const cx=w.offsetLeft,cy=w.offsetTop;
+  for(let i=0;i<11;i++){const c=document.createElement('i');c.className='crumb';const z=3+Math.random()*4.5;
+    c.style.cssText=`width:${z}px;height:${z*(.7+Math.random()*.5)}px;left:${cx}px;top:${cy}px`;tie.appendChild(c);
+    const ang=Math.random()*Math.PI*2,dist=40+Math.random()*90;
+    gsap.timeline().to(c,{x:Math.cos(ang)*dist,duration:1.1,ease:'power1.out'},0)
+      .to(c,{y:-20-Math.random()*45,duration:.28,ease:'power2.out'},0)
+      .to(c,{y:180+Math.random()*140,rotation:Math.random()*540-270,duration:.85,ease:'power2.in'},.28)
+      .to(c,{opacity:0,duration:.25},.85);}
+}
+function open(){
+  if(opened)return;opened=true;document.body.classList.add('opened');
+  if(!anim){J.$('tie').remove();J.$('tapme').remove();main.style.paddingTop='40px';['w1','w2','w3'].forEach(id=>J.$(id).setAttribute('width',600));finish();return;}
+  // lift the seal, twine and tag into their own layer so they fall freely while the paper unrolls
+  const tie=J.$('tie'),r=tie.getBoundingClientRect();
+  tie.style.cssText=`position:fixed;inset:auto;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;z-index:20`;
+  document.body.appendChild(tie);
+  const full=J.$('content').scrollHeight;
+  // where the paper top will sit once the scroll has moved up
+  const firstTop=40+RODH-14, H0=Math.min(full,Math.max(160,innerHeight-firstTop-RODH-14));
+  main.style.paddingBottom=(40+full-0)+'px';
+  const fallY=innerHeight;
+  SND.unlock();
+  gsap.timeline()
+    .add(()=>SND.play('press'),0)
+    .add(()=>{SND.play('crack');SND.play('crumbs')},.08)
+    .add(()=>SND.play('unroll'),1.05)
+    .add(()=>SND.play('settle'),2.9)
+    .add(()=>SND.stopWriting(),5.3)
+    .add(()=>J.$('snd').classList.add('show'),3.2)
+    .to('#tapme',{opacity:0,duration:.25},0)
+    // the seal gives, cracks and breaks
+    .to('#wax',{scale:.94,duration:.09,ease:'power2.out'},0)
+    .to('#crack',{attr:{'stroke-dashoffset':0},duration:.16,ease:'power1.in'},.06)
+    .to('#wax',{scale:1,duration:.12,ease:'back.out(3)'},.1)
+    .add(burst,.24)
+    .to('#scroll',{x:2,duration:.04,yoyo:true,repeat:3,ease:'none'},.22)
+    .to('#crack',{opacity:0,duration:.1},.26)
+    .to('#wl',{x:-46,y:fallY*.7,rotation:-58,duration:1.05,ease:'power2.in'},.26)
+    .to('#wr',{x:52,y:fallY*.75,rotation:66,duration:1.1,ease:'power2.in'},.26)
+    // the twine goes slack and slips off the roll
+    .to('.band',{scaleY:1.04,duration:.12,ease:'power1.out'},.28)
+    .to('.band',{y:fallY*.8,x:i=>i?18:-12,rotation:i=>i?14:-10,duration:1.15,ease:'power2.in',stagger:.07},.36)
+    // the name tag swings on its string, then drops
+    .to('#label',{rotation:7,duration:.38,ease:'sine.out'},.3)
+    .to('#label',{rotation:-5,duration:.32,ease:'sine.inOut'},.68)
+    .to('#label',{y:fallY,x:-24,rotation:-26,duration:1.15,ease:'power2.in'},.95)
+    // the scroll moves up and unrolls in one motion
+    .to(main,{paddingTop:40,duration:1.15,ease:'power2.inOut'},.95)
+    .add(()=>rodB.classList.add('rolling'),1.05)
+    .to(sheet,{height:H0,duration:1.9,ease:'power2.out',onUpdate(){const v=parseFloat(sheet.style.height)||0;main.style.paddingBottom=(40+full-v)+'px'}},1.05)
+    .add(()=>rodB.classList.remove('rolling'),2.85)
+    .to(rodB,{y:3,duration:.1,ease:'power1.out'},2.9).to(rodB,{y:0,duration:.35,ease:'elastic.out(1,.5)'},3)
+    .add(()=>J.$('tie').remove(),2.4)
+    .add(finish,5.25)
+    // the names are written as the paper opens
+    .to('#w1',{attr:{width:520},duration:1.7,ease:'power1.inOut',onUpdate:inkTick},1.8).to('#w2',{attr:{width:150},duration:.45,ease:'power1.inOut',onUpdate:inkTick},3.4).to('#w3',{attr:{width:420},duration:1.4,ease:'power1.inOut',onUpdate:inkTick,onComplete:()=>SND.write(false)},3.75);
+}
+J.$('hit').addEventListener('click',open);
+J.$('snd').addEventListener('click',e=>{const on=SND.toggle();e.currentTarget.setAttribute('aria-pressed',!on);e.currentTarget.setAttribute('aria-label',on?'Silenciar sonidos':'Activar sonidos')});
+/* now and then a single bird crosses the mountains, each a different size and height */
+(function birds(){
+  const box=J.$('birds');if(!box||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const svg='<svg viewBox="0 0 20 10"><path d="M0 4.5Q5 .5 10 5.2Q15 .5 20 4.5Q15 2.6 10 7Q5 2.6 0 4.5Z"/></svg>';
+  let live=0,last=-1;
+  function one(){
+    if(document.hidden||live>=1){return later()}
+    const W=box.clientWidth,H=box.clientHeight;if(!W){return later()}
+    const size=7+Math.random()*9, far=(size-7)/9;           // smaller = farther = lighter and slower
+    let band;do{band=Math.floor(Math.random()*3)}while(band===last);last=band;
+    const y=H*(.12+band*.28+Math.random()*.12), rtl=Math.random()<.3;
+    const b=document.createElement('i');b.className='bird';b.style.width=size+'px';
+    b.innerHTML=`<i class="bob">${svg}</i>`;const s=b.querySelector('svg');s.style.setProperty('--f',(.42+Math.random()*.2)+'s');s.style.opacity=.4+far*.4;
+    if(rtl)s.style.transform='scaleX(-1)';box.appendChild(b);live++;
+    const from=rtl?W+20:-20,to=rtl?-20:W+20,dy=(Math.random()-.5)*H*.25;
+    b.animate([{transform:`translate(${from}px,${y}px)`,opacity:0},{opacity:1,offset:.12},{opacity:1,offset:.88},{transform:`translate(${to}px,${y+dy}px)`,opacity:0}],
+      {duration:(14-far*4+Math.random()*3)*1000,easing:'linear'}).onfinish=()=>{b.remove();live--;later()};
+  }
+  function later(){setTimeout(one,3500+Math.random()*7000)}
+  // the first bird sets off as soon as the mountains are uncovered
+  J.$('hit').addEventListener('click',()=>setTimeout(one,2000),{once:true});
+})();
+
+}
+</script>
+</body>
+</html>

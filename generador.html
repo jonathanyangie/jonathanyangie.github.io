@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Enviar invitaciones · Jonathan &amp; Angie</title>
+<link rel="icon" type="image/webp" href="img/seal.webp">
+<style>
+@font-face{font-family:'Names';src:url(fonts/names.woff2) format('woff2');font-display:swap}
+@font-face{font-family:'G';src:url(fonts/garamond-400-normal.woff2) format('woff2')}
+@font-face{font-family:'G';font-style:italic;src:url(fonts/garamond-400-italic.woff2) format('woff2')}
+@font-face{font-family:'G';font-weight:500;src:url(fonts/garamond-500-normal.woff2) format('woff2')}
+:root{--ink:#27352a;--soft:#5b6558;--brass:#9c7c43;--line:rgba(156,124,67,.45)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#d8d0c2 url(img/linen-tile.jpg);background-size:300px;color:var(--ink);font:400 17px/1.5 'G',Georgia,serif}
+main{max-width:520px;margin:0 auto;padding:26px 14px 60px}
+.card{background:url(img/fibers.png) 0 0/320px,linear-gradient(180deg,#f6eedb,#f1e6cc);border-radius:4px;padding:22px 20px;box-shadow:0 1px 1px rgba(45,38,25,.16),0 18px 30px -18px rgba(45,38,25,.45);margin-bottom:18px}
+h1{font:400 44px/1.1 'Names',cursive;text-align:center;margin:0}
+.sub{text-align:center;color:var(--soft);font-style:italic;margin:4px 0 0}
+h2{font:italic 500 21px 'G',serif;margin:0 0 12px}
+label{display:block;font-size:15.5px;color:var(--soft);margin:14px 0 4px}
+label:first-of-type{margin-top:0}
+input,textarea{width:100%;font:inherit;color:var(--ink);background:rgba(255,252,243,.75);border:1px solid var(--line);border-radius:6px;padding:10px 12px}
+textarea{min-height:130px;resize:vertical;font-size:16px;line-height:1.45}
+input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.hint{font-size:14px;color:var(--soft);margin:4px 0 0}
+.seats{display:flex;align-items:center;gap:12px}
+.seats button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fbf6e8;font:500 22px 'G';color:var(--ink);cursor:pointer}
+.seats output{font:500 26px 'G';min-width:2ch;text-align:center}
+.seats span{color:var(--soft)}
+.btns{display:grid;gap:10px;margin-top:16px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;border:1px solid var(--line);background:#fbf6e8;color:var(--ink);font:500 17px 'G';text-decoration:none;cursor:pointer}
+.btn.main{background:var(--ink);color:#f6f2e8;border-color:var(--ink)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.link{font-size:13.5px;color:var(--soft);word-break:break-all;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#f6f2e8;padding:10px 18px;border-radius:999px;font-size:15px;opacity:0;transition:opacity .3s;pointer-events:none}
+.toast.on{opacity:1}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(156,124,67,.25)}
+.list li:first-child{border-top:0}
+.list .who{flex:1;min-width:0}
+.list .who b{display:block;font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.list .who small{color:var(--soft)}
+.list button{border:1px solid var(--line);background:#fbf6e8;border-radius:999px;padding:6px 12px;font:15px 'G';color:var(--ink);cursor:pointer}
+.total{display:flex;justify-content:space-between;margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-weight:500}
+.empty{color:var(--soft);font-style:italic;margin:0}
+</style>
+</head>
+<body>
+<main>
+  <div class="card" style="text-align:center"><h1>Jonathan &amp; Angie</h1><p class="sub">Enviar invitaciones</p></div>
+
+  <form class="card" id="f" autocomplete="off">
+    <h2>Nueva invitación</h2>
+    <label for="nombre">Nombre como aparece en la invitación</label>
+    <input id="nombre" placeholder="Tía Marta y Carlos" maxlength="60">
+    <p class="hint">Sale en la etiqueta del sello y junto a los cupos.</p>
+
+    <label>Cupos de esta invitación</label>
+    <div class="seats"><button type="button" id="menos" aria-label="Quitar un cupo">−</button><output id="cupos">2</output><button type="button" id="mas" aria-label="Agregar un cupo">+</button><span id="cuposTxt">personas</span></div>
+
+    <label for="saludo">Cómo le saludas en el mensaje <span style="font-style:italic">(opcional)</span></label>
+    <input id="saludo" placeholder="tía Marta" maxlength="40">
+
+    <label for="msg">Mensaje para WhatsApp</label>
+    <textarea id="msg"></textarea>
+    <p class="hint">Puedes cambiarlo como quieras. El enlace va al final.</p>
+
+    <div class="btns">
+      <a class="btn main" id="wa" href="#" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <div class="row"><button type="button" class="btn" id="cpMsg">Copiar mensaje</button><button type="button" class="btn" id="cpLink">Copiar enlace</button></div>
+      <a class="btn" id="ver" href="#" target="_blank" rel="noopener">Ver cómo le llega</a>
+    </div>
+    <p class="link" id="link"></p>
+  </form>
+
+  <section class="card">
+    <h2>Ya enviadas</h2>
+    <p class="hint" style="margin:-6px 0 10px">Se guardan solo en este celular o computador.</p>
+    <ul class="list" id="list"></ul>
+    <div class="total" id="total" hidden><span>Total de cupos</span><span id="sum"></span></div>
+  </section>
+</main>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const $=id=>document.getElementById(id);
+const BASE=new URL('./',location.href).href;
+let cupos=2;
+const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.forEach(x=>s+=String.fromCharCode(x));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const linkFor=(n,c)=>BASE+'#i='+enc({n,c});
+let edited=false;
+function template(){
+  const s=$('saludo').value.trim(),pl=cupos>1;
+  return `¡Hola${s?', '+s:''}! 💌\n\nJonathan y yo queremos compartir ${pl?'con ustedes':'contigo'} un día muy especial. Aquí ${pl?'tienen':'tienes'} la invitación:`;
+}
+function update(){
+  const n=$('nombre').value.trim();
+  $('cupos').textContent=cupos;$('cuposTxt').textContent=cupos===1?'persona':'personas';
+  if(!edited)$('msg').value=template();
+  const L=n?linkFor(n,cupos):'';
+  $('link').textContent=L;
+  const text=$('msg').value.trim()+(L?'\n'+L:'');
+  $('wa').href=n?'https://wa.me/?text='+encodeURIComponent(text):'#';
+  $('ver').href=L||'#';
+  $('wa').style.opacity=$('ver').style.opacity=n?1:.5;
+}
+$('menos').onclick=()=>{cupos=Math.max(1,cupos-1);update()};
+$('mas').onclick=()=>{cupos=Math.min(20,cupos+1);update()};
+$('nombre').oninput=$('saludo').oninput=update;
+$('msg').oninput=()=>{edited=true;update()};
+function toast(t){const x=$('toast');x.textContent=t;x.classList.add('on');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('on'),1800)}
+async function copy(t,ok){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove()}toast(ok)}
+function need(){if(!$('nombre').value.trim()){toast('Escribe primero el nombre');$('nombre').focus();return false}return true}
+$('cpLink').onclick=()=>{if(need())copy(linkFor($('nombre').value.trim(),cupos),'Enlace copiado')};
+$('cpMsg').onclick=()=>{if(need()){copy($('msg').value.trim()+'\n'+linkFor($('nombre').value.trim(),cupos),'Mensaje copiado');save()}};
+$('wa').onclick=e=>{if(!need()){e.preventDefault();return}save()};
+$('ver').onclick=e=>{if(!need())e.preventDefault()};
+// history, kept on this device only
+const KEY='ja-invitaciones';
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return[]}};
+function save(){
+  const n=$('nombre').value.trim();if(!n)return;
+  const L=load().filter(x=>x.n!==n);L.unshift({n,c:cupos,d:new Date().toLocaleDateString('es-CO',{day:'numeric',month:'short'})});
+  try{localStorage.setItem(KEY,JSON.stringify(L))}catch(e){}
+  draw();
+}
+function draw(){
+  const L=load(),ul=$('list');
+  ul.innerHTML=L.length?'':'<p class="empty">Aún no has enviado ninguna.</p>';
+  L.forEach((x,i)=>{const li=document.createElement('li');
+    li.innerHTML=`<div class="who"><b></b><small>${x.c} ${x.c===1?'cupo':'cupos'} · ${x.d}</small></div><button type="button">Copiar</button><button type="button" aria-label="Quitar">✕</button>`;
+    li.querySelector('b').textContent=x.n;
+    const [cp,rm]=li.querySelectorAll('button');
+    cp.onclick=()=>copy(linkFor(x.n,x.c),'Enlace copiado');
+    rm.onclick=()=>{const M=load();M.splice(i,1);try{localStorage.setItem(KEY,JSON.stringify(M))}catch(e){}draw()};
+    ul.appendChild(li)});
+  $('total').hidden=!L.length;$('sum').textContent=L.reduce((a,x)=>a+x.c,0);
+}
+update();draw();
+</script>
+</body>
+</html>
