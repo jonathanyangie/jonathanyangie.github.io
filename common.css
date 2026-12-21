@@ -1,3 +1,4 @@
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 /* Shared stationery system for the Jonathan & Angie samples */
 @font-face{font-family:'Delafield';src:url(fonts/script.woff2) format('woff2');font-display:swap}
 @font-face{font-family:'Garamond';src:url(fonts/garamond-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
