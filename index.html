@@ -285,8 +285,10 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return
 const main=document.querySelector('main'),rodB=J.$('bottomRod'),RODH=56;
 let h=0,following=false;
 function lip(px){rodB.style.backgroundPosition=`0 0,0 0,0 0,0 ${px}px,0 0`}
-const VH=()=>document.documentElement.clientHeight||innerHeight;
-function room(){return Math.max(160,VH()-sheet.getBoundingClientRect().top-RODH-14)}
+// the visible height right now (shrinks/grows with the phone's address bar), so the roll sits on the bottom edge
+const VH=()=>Math.round((window.visualViewport&&visualViewport.height)||innerHeight);
+const EDGE=6;   // how far the roll tucks under the bottom edge
+function room(){return Math.max(160,VH()-sheet.getBoundingClientRect().top-RODH+EDGE)}
 // after the first unroll the paper keeps unrolling as you scroll: the bottom roll stays at the foot of the screen
 function follow(){
   const full=J.$('content').scrollHeight;
@@ -299,7 +301,7 @@ function finish(){
   document.querySelectorAll('.sec').forEach(s=>io.observe(s));
   if(!anim){sheet.style.height='auto';return}
   h=parseFloat(sheet.style.height)||0;following=true;
-  addEventListener('scroll',follow,{passive:true});addEventListener('resize',follow);follow();
+  addEventListener('scroll',follow,{passive:true});addEventListener('resize',follow);if(window.visualViewport)visualViewport.addEventListener('resize',follow);follow();
   // some viewers (an app's in-page preview, some in-app browsers) scroll the page from outside,
   // so this page never sees a scroll: in that case open the whole scroll in one smooth motion
   setTimeout(()=>{if(following&&document.documentElement.scrollHeight<=innerHeight+4)unrollAll()},150);
@@ -426,7 +428,7 @@ function open(){
   document.body.appendChild(tie);
   const full=J.$('content').scrollHeight;
   // where the paper top will sit once the scroll has moved up
-  const firstTop=40+RODH-14, H0=Math.min(full,Math.max(160,VH()-firstTop-RODH-14));
+  const firstTop=40+RODH-14, H0=Math.min(full,Math.max(160,VH()-firstTop-RODH+EDGE));
   main.style.paddingBottom=(40+full-0)+'px';
   const fallY=innerHeight;
   SND.unlock();
