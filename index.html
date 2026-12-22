@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script id="vw-fit">/* on phones, show the scroll a little smaller (about 88%), like the preview: lay the page out wider and let the phone fit it */
+(function(){var w=Math.min(screen.width,screen.height);if(w&&w<520){document.querySelector('meta[name=viewport]').setAttribute('content','width='+Math.round(w/0.88))}})();</script>
 <link rel="preload" href="fonts/names.woff2" as="font" type="font/woff2" crossorigin>
 <meta name="description" content="Toca el sello y abre tu invitación.">
 <meta property="og:type" content="website">
