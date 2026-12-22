@@ -64,6 +64,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{
 
     <label for="saludo">Cómo le saludas en el mensaje <span style="font-style:italic">(opcional)</span></label>
     <input id="saludo" placeholder="tía Marta" maxlength="40">
+    <p class="hint">Solo el nombre: el "Hola" ya va incluido.</p>
 
     <label for="msg">Mensaje para WhatsApp</label>
     <textarea id="msg"></textarea>
@@ -93,8 +94,10 @@ const enc=o=>{const b=new TextEncoder().encode(JSON.stringify(o));let s='';b.for
 const linkFor=(n,c)=>BASE+'#i='+enc({n,c});
 let edited=false;
 function template(){
-  const s=$('saludo').value.trim(),pl=cupos>1;
-  return `¡Hola${s?', '+s:''}! 💌\n\nJonathan y yo queremos compartir ${pl?'con ustedes':'contigo'} un día muy especial. Aquí ${pl?'tienen':'tienes'} la invitación:`;
+  const s=$('saludo').value.trim().replace(/^¡?\s*hola\b[\s,!¡]*/i,'').replace(/[!¡]+$/,''),pl=cupos>1;
+  return pl
+    ? `¡Hola${s?', '+s:''}!\n\nJonathan y yo queremos celebrar nuestro amor rodeados de las personas que más queremos, y no podríamos imaginar ese día sin ustedes. Nos haría muy felices que nos acompañen el sábado 27 de febrero.\n\nLes preparamos esta invitación con mucho cariño:`
+    : `¡Hola${s?', '+s:''}!\n\nJonathan y yo queremos celebrar nuestro amor rodeados de las personas que más queremos, y no podríamos imaginar ese día sin ti. Nos haría muy feliz que nos acompañes el sábado 27 de febrero.\n\nTe preparamos esta invitación con mucho cariño:`;
 }
 function update(){
   const n=$('nombre').value.trim();
