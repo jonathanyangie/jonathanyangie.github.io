@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Jonathan &amp; Angie · 27 de febrero de 2027">
 <meta property="og:description" content="Toca el sello y abre tu invitación.">
-<meta property="og:image" content="https://jonathanyangie.github.io/og.jpg">
+<meta property="og:image" content="https://jonathanyangie.github.io/og.jpg?v=5">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://jonathanyangie.github.io/">
 <meta name="twitter:card" content="summary_large_image">
@@ -296,7 +296,7 @@ J.$('content').innerHTML=[
   sec(B.gift()),
   sec(`<div class="sign"><p class="k">Con cariño,</p><p class="n">Jonathan &amp; Angie</p><img class="stampd" id="stampd" src="img/seal.webp" alt=""></div>`,'end')
 ].join('');
-J.$('gname').textContent=J.guest();J.$('gcount').textContent=J.seats()===1?'Invitación para 1 persona':`Invitación para ${J.seats()} personas`;
+J.$('gname').textContent=J.guest();J.$('gcount').textContent=J.seats()===1?'Invitación para 1 persona':J.seats()>1?`Invitación para ${J.seats()} personas`:'';
 J.wire({prefillName:true});
 
 const sheet=J.$('sheet');let opened=false;
