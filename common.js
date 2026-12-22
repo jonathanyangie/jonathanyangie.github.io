@@ -113,7 +113,7 @@ window.J = (() => {
       <div class="sw"><span><i style="background:#800020"></i>Burgundy</span><span><i style="background:#fdfcf8"></i>Blanco</span></div>`,
     gift: () => `<div class="giftnote lp"><svg class="gico" viewBox="0 0 36 36" aria-hidden="true"><rect x="6" y="15" width="24" height="15" rx="1.5"/><rect x="4" y="10" width="28" height="6" rx="1.2"/><path d="M18 10v20"/><path d="M18 10c-2.5-5-8.5-6-8.5-2.2 0 2.6 4.4 2.2 8.5 2.2zM18 10c2.5-5 8.5-6 8.5-2.2 0 2.6-4.4 2.2-8.5 2.2z"/></svg><p>Tu presencia es nuestro mejor regalo. Si deseas tener un detalle, tendremos lluvia de sobres.</p></div>`,
     rsvp: () => `
-      <h2 class="lp big-h">¿Nos acompañas?</h2>
+      <h2 class="lp big-h">¿Nos ${seats() > 1 ? 'acompañan' : 'acompañas'}?</h2>
       <p class="kicker lp" style="margin-top:6px">Confírmanos antes del 31 de enero de 2027</p>
       
       <a class="btn solid wa-btn" data-wa href="https://wa.me/573015835290" target="_blank" rel="noopener">Confirmar por WhatsApp</a>`

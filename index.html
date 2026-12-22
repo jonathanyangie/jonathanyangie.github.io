@@ -114,9 +114,9 @@ select{width:100%;font:inherit;padding:10px 12px;border:0;border-bottom:1px soli
 .itin::before{transform:scaleY(0);transform-origin:top}
 .itin li{opacity:0;transform:translateY(8px)}
 .itin li .ico{transform:scale(.8)}
-.itin.go::before{transform:scaleY(1);transition:transform 1.6s cubic-bezier(.4,0,.3,1)}
-.itin.go li{opacity:1;transform:none;transition:opacity .6s ease calc(var(--i)*.26s),transform .6s ease calc(var(--i)*.26s)}
-.itin.go li .ico{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*.26s + .05s)}
+.itin::before{transform:scaleY(var(--p,0));transition:transform .9s cubic-bezier(.4,0,.3,1)}
+.itin li.on{opacity:1;transform:none;transition:opacity .7s ease var(--dl,0s),transform .7s ease var(--dl,0s)}
+.itin li.on .ico{transform:none;transition:transform .5s cubic-bezier(.3,1.6,.5,1) calc(var(--dl,0s) + .05s)}
 @media (prefers-reduced-motion:reduce){.itin li,.itin li .ico,.itin::before{opacity:1;transform:none}}
 /* a few birds drifting over the mountains */
 .scenew{position:relative}
@@ -301,8 +301,11 @@ J.wire({prefillName:true});
 
 const sheet=J.$('sheet');let opened=false;
 const anim=window.gsap&&!matchMedia('(prefers-reduced-motion: reduce)').matches;
+let itK=0,itT=0;const itIO=new IntersectionObserver(es=>es.filter(e=>e.isIntersecting).forEach(e=>{const li=e.target,t=performance.now();if(t-itT>500)itK=0;itT=t;
+  li.style.setProperty('--dl',(itK++*.28)+'s');li.classList.add('on');itIO.unobserve(li);
+  const it=li.parentNode,all=[...it.children],n=all.filter(x=>x.classList.contains('on')).length;it.style.setProperty('--p',n/all.length)}),{threshold:0,rootMargin:'0px 0px -14% 0px'});
 let ioK=0,ioT=0;const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const t=performance.now();if(t-ioT>700)ioK=0;ioT=t;e.target.style.setProperty('--d',(ioK++*.45)+'s');e.target.classList.remove('wait');io.unobserve(e.target);
-  {const it=e.target.querySelector('.itin');if(it)setTimeout(()=>it.classList.add('go'),300)}if(e.target.classList.contains('has-map')){const m=J.$('map');if(m&&!m.dataset.p){m.dataset.p=1;const r=m.querySelector('.route'),L=r.getTotalLength();m.querySelectorAll('[data-at]').forEach(g=>{const f=+g.dataset.at,p=r.getPointAtLength(L*f),q=r.getPointAtLength(L*f+1),a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;g.querySelector('.pk').setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${a})`);const t=g.querySelector('.pt');t.setAttribute('x',p.x+9);t.setAttribute('y',p.y+16)})}};if(e.target.classList.contains('has-map'))setTimeout(()=>J.$('map').classList.add('go'),500);
+  {const it=e.target.querySelector('.itin');if(it)setTimeout(()=>it.querySelectorAll('li').forEach(li=>itIO.observe(li)),350)}if(e.target.classList.contains('has-map')){const m=J.$('map');if(m&&!m.dataset.p){m.dataset.p=1;const r=m.querySelector('.route'),L=r.getTotalLength();m.querySelectorAll('[data-at]').forEach(g=>{const f=+g.dataset.at,p=r.getPointAtLength(L*f),q=r.getPointAtLength(L*f+1),a=Math.atan2(q.y-p.y,q.x-p.x)*180/Math.PI;g.querySelector('.pk').setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${a})`);const t=g.querySelector('.pt');t.setAttribute('x',p.x+9);t.setAttribute('y',p.y+16)})}};if(e.target.classList.contains('has-map'))setTimeout(()=>J.$('map').classList.add('go'),500);
   if(e.target.classList.contains('end')&&anim)gsap.fromTo('#stampd',{scale:1.8,opacity:0,rotation:-20},{scale:1,opacity:1,rotation:6,duration:.45,delay:.5,ease:'back.out(2.2)'});
   else if(e.target.classList.contains('end'))J.$('stampd').style.opacity=1;}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
 const main=document.querySelector('main'),rodB=J.$('bottomRod'),RODH=56;
