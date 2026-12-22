@@ -121,9 +121,18 @@ window.J = (() => {
 
   /* ----- behaviour for whatever blocks are on the page ----- */
   function wire({prefillName = false} = {}) {
-    const ms = new Date('2027-02-27T16:00:00-05:00') - Date.now(), d = Math.ceil(ms / 864e5);
-    document.querySelectorAll('[data-days]').forEach(el => el.textContent = d > 1 ? d : (d === 1 ? '1' : 'Hoy'));
-    document.querySelectorAll('[data-days-txt]').forEach(el => el.textContent = d > 1 ? 'días para celebrar juntos' : (d === 1 ? 'día. ¡Es mañana!' : 'es el gran día'));
+    // calendar days left, counted on Colombia's date (not hours), so it drops by one every midnight
+    let today;
+    try { today = new Intl.DateTimeFormat('en-CA', {timeZone: 'America/Bogota', year: 'numeric', month: '2-digit', day: '2-digit'}).format(new Date()); }
+    catch (e) { const n = new Date(); today = `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; }
+    const d = Math.round((Date.UTC(2027, 1, 27) - Date.parse(today + 'T00:00:00Z')) / 864e5);
+    document.querySelectorAll('[data-days]').forEach(el => {
+      const p = el.closest('.count'); if (!p) return;
+      if (d < 0) { p.style.display = 'none'; return; }
+      p.innerHTML = d > 1 ? `Faltan <b data-days>${d}</b> <span data-days-txt>días para celebrar juntos</span>`
+        : d === 1 ? `Falta <b data-days>1</b> <span data-days-txt>día. ¡Es mañana!</span>`
+        : `<b data-days>¡Hoy!</b> <span data-days-txt>es el gran día</span>`;
+    });
     const cal = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Boda de Jonathan y Angie') +
       '&dates=20270227T203000Z/20270228T020000Z&location=' + encodeURIComponent('Finca vereda El Llano, Copacabana, Antioquia') +
       '&details=' + encodeURIComponent('Cómo llegar: https://maps.app.goo.gl/91y49u6mtrJPeEza6');
