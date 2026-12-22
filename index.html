@@ -462,7 +462,7 @@ function open(){
     .to(sheet,{height:H0,duration:1.9,ease:'power2.out',onUpdate(){const v=parseFloat(sheet.style.height)||0;main.style.paddingBottom=(40+full-v)+'px'}},1.05)
     .add(()=>rodB.classList.remove('rolling'),2.85)
     .to(rodB,{y:3,duration:.1,ease:'power1.out'},2.9).to(rodB,{y:0,duration:.35,ease:'elastic.out(1,.5)'},3)
-    .add(()=>J.$('tie').remove(),2.4)
+    .add(()=>{J.$('tie').remove();const t=J.$('tapme');t&&t.remove()},2.4)
     .add(finish,5.25)
     // the names are written as the paper opens
     .to('#w1',{attr:{width:520},duration:1.7,ease:'power1.inOut',onUpdate:inkTick},1.8).to('#w2',{attr:{width:150},duration:.45,ease:'power1.inOut',onUpdate:inkTick},3.4).to('#w3',{attr:{width:420},duration:1.4,ease:'power1.inOut',onUpdate:inkTick,onComplete:()=>SND.write(false)},3.75);
